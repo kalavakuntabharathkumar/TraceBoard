@@ -1,0 +1,13 @@
+{
+  "name": "traceboard",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "test": "npm test --workspace server && npm test --workspace client",
+    "build": "npm run build --workspace client"
+  },
+  "devDependencies": {"concurrently": "^9.1.0"}
+}
