@@ -3,14 +3,12 @@ import Analysis from "../models/Analysis.js";
 import { normalizeAnalysis, summarize } from "../analysis.js";
 
 const router = Router();
-
 router.get("/", async (_req, res, next) => {
   try {
     const rows = await Analysis.find().sort({ createdAt: -1 }).select("name summary createdAt");
     res.json(rows);
   } catch (error) { next(error); }
 });
-
 router.post("/", async (req, res, next) => {
   try {
     const name = String(req.body?.name || "").trim();
@@ -20,7 +18,6 @@ router.post("/", async (req, res, next) => {
     res.status(201).json(report);
   } catch (error) { next(error); }
 });
-
 router.get("/:id", async (req, res, next) => {
   try {
     const report = await Analysis.findById(req.params.id);
@@ -31,7 +28,6 @@ router.get("/:id", async (req, res, next) => {
     next(error);
   }
 });
-
 router.delete("/:id", async (req, res, next) => {
   try {
     const report = await Analysis.findByIdAndDelete(req.params.id);
@@ -39,5 +35,4 @@ router.delete("/:id", async (req, res, next) => {
     res.status(204).end();
   } catch (error) { next(error); }
 });
-
 export default router;
