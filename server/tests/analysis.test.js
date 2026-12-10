@@ -16,8 +16,9 @@ describe("analysis helpers", () => {
     const result = normalizeAnalysis({ files: [{ issues: [{ severity: "urgent" }] }] });
     expect(result[0].issues[0].severity).toBe("low");
   });
-  test("rejects non-object payloads", () => {
+  test("rejects invalid payloads", () => {
     expect(() => normalizeAnalysis(null)).toThrow(TypeError);
+    expect(() => normalizeAnalysis([])).toThrow(TypeError);
   });
   test("calculates summary values", () => {
     const files = normalizeAnalysis({ files: [
