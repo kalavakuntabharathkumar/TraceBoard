@@ -1,0 +1,20 @@
+{
+  "name": "Example web application",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "complexity": 8,
+      "issues": [
+        {"rule": "no-console", "message": "Unexpected console statement", "severity": "medium", "line": 24},
+        {"rule": "react-hooks/exhaustive-deps", "message": "Review effect dependencies", "severity": "high", "line": 51}
+      ]
+    },
+    {
+      "path": "server/src/index.js",
+      "complexity": 3,
+      "issues": [
+        {"rule": "no-unused-vars", "message": "Unused import", "severity": "low", "line": 2}
+      ]
+    }
+  ]
+}
